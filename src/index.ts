@@ -96,12 +96,29 @@ export default {
       }
 
       /* ---------------- Quote intake (POST, secret via header or query) --- */
-      if (path === "/quote" && request.method === "POST") {
+      if (path === "/quote") {
+        if (request.method !== "POST") {
+          return json({ ok: false, error: "Method not allowed" }, 405);
+        }
         return await handleQuote(request, env, url);
       }
 
       /* ---------------- Manual triggers (GET, ?secret=) ------------------ */
-      if (request.method === "GET" && authorized(url, env)) {
+      const PROTECTED_GET = new Set([
+        "/trigger",
+        "/queue",
+        "/trigger/social",
+        "/trigger/maintenance",
+        "/trigger/followups",
+      ]);
+
+      if (PROTECTED_GET.has(path)) {
+        if (request.method !== "GET") {
+          return json({ ok: false, error: "Method not allowed" }, 405);
+        }
+        if (!authorized(url, env)) {
+          return json({ ok: false, error: "Unauthorized" }, 401);
+        }
         switch (path) {
           case "/trigger": {
             const summary = await runOutreachBatch(env);
@@ -133,21 +150,25 @@ export default {
         }
       }
 
-      /* ---------------- Fallback ---------------- */
-      return json({
-        service: "turnjoy-outreach-agent",
-        modules: ["outreach", "social", "maintenance", "followups"],
-        endpoints: [
-          "GET /trigger?secret=...",
-          "GET /queue?secret=...",
-          "GET /trigger/social?secret=...",
-          "GET /trigger/maintenance?secret=...",
-          "GET /trigger/followups?secret=...",
-          "POST /quote (x-trigger-secret header or ?secret=)",
-          "GET|POST /webhook",
-          "GET /images/:id.jpg",
-        ],
-      });
+      /* ---------------- Root info / unknown routes ---------------------- */
+      if (path === "/" && request.method === "GET") {
+        return json({
+          service: "turnjoy-outreach-agent",
+          modules: ["outreach", "social", "maintenance", "followups"],
+          endpoints: [
+            "GET /trigger?secret=...",
+            "GET /queue?secret=...",
+            "GET /trigger/social?secret=...",
+            "GET /trigger/maintenance?secret=...",
+            "GET /trigger/followups?secret=...",
+            "POST /quote (x-trigger-secret header or ?secret=)",
+            "GET|POST /webhook",
+            "GET /images/:id.jpg",
+          ],
+        });
+      }
+
+      return json({ ok: false, error: "Not found" }, 404);
     } catch (err) {
       return json(
         { ok: false, error: err instanceof Error ? err.message : String(err) },
