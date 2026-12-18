@@ -1,0 +1,27 @@
+name = "turnjoy-outreach-agent"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# Cron triggers (all times UTC):
+#   0 8 * * 1-6   -> email outreach + quote follow-ups (08:00 UTC / 09:00 WAT, Mon-Sat)
+#   0 9 * * 1     -> copier maintenance reminders (Mondays)
+#   0 10 * * 1,3,5 -> social media post (Mon/Wed/Fri)
+[triggers]
+crons = ["0 8 * * 1-6", "0 9 * * 1", "0 10 * * 1,3,5"]
+
+# Workers AI binding for free image generation (social module).
+[ai]
+binding = "AI"
+
+[vars]
+# Set to your deployed worker URL so Instagram can fetch generated images,
+# e.g. https://turnjoy-outreach-agent.<your-subdomain>.workers.dev
+# Leave empty to skip Instagram publishing until configured.
+PUBLIC_BASE_URL = ""
+
+# Secrets (set via `wrangler secret put <NAME>`):
+#   Required for email outreach: SUPABASE_URL, SUPABASE_SERVICE_KEY,
+#     GEMINI_API_KEY, BREVO_API_KEY, SENDER_EMAIL, SENDER_NAME,
+#     WHATSAPP_NUMBER, TRIGGER_SECRET
+#   Optional — social module: META_ACCESS_TOKEN, FB_PAGE_ID, IG_USER_ID,
+#     LINKEDIN_ACCESS_TOKEN, LINKEDIN_PERSON_URN, META_VERIFY_TOKEN
