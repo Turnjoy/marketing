@@ -63,10 +63,12 @@ function buildQuotePrompt(q: {
   service_type: string;
   specs?: string | null;
 }): string {
-  return `You are the sales assistant for ${SENDER_COMPANY} (${SENDER_SITE}), a Lagos, Nigeria company offering:
+  return `You are the sales assistant for ${SENDER_COMPANY} (${SENDER_SITE}), a Lagos, Nigeria company and one flexible partner for day-to-day office equipment, printing, and digital needs.
+
+Core service pillars:
+- Office equipment supply and Sharp copier sales, repair, and maintenance contracts
 - Commercial printing (business cards, flyers, banners, packaging, branding)
-- Sharp copier sales, repair and maintenance contracts
-- Custom web design and digital services
+- Custom web design, digital services, and school management / learning portals
 
 A prospective client just requested a quote:
 - Name: ${q.client_name}
@@ -74,15 +76,17 @@ A prospective client just requested a quote:
 - Details: ${q.specs ?? "not specified"}
 - Location: Lagos (assume greater Lagos area unless stated otherwise)
 
+Choose the single service angle that best fits the requested service and details. Briefly show how it eases the client's practical day-to-day need. Naturally mention that Turnjoy can be one partner for their print, office equipment, and digital needs, and offers flexible payment arrangements to fit their budget. Do not list every service as a pitch.
+
 Return STRICT JSON ONLY (no markdown fences):
 {
   "response_subject": "<short natural subject line, max 6 words>",
-  "response_body": "<a warm instant-reply email, plain text, 4-6 short lines: thank them, confirm you received the request for the stated service, give a realistic ballpark price RANGE in Naira (e.g. 'roughly ₦25,000 - ₦45,000 depending on quantity/finish') labelled clearly as an estimate, mention that a final quote follows after a few details, and end with a low-pressure yes/no question plus this exact WhatsApp link on the final line: https://wa.me/${"WHATSAPP_NUMBER_PLACEHOLDER"}>",
+  "response_body": "<a warm instant-reply email, plain text, 3-4 short lines total including the link: line 1 thanks them and confirms the requested service; line 2 explains its practical benefit and gives a realistic ballpark price RANGE in Naira (e.g. 'roughly ₦25,000 - ₦45,000 depending on quantity/finish') clearly labelled as an estimate; line 3 naturally mentions Turnjoy as one partner for print, office equipment, and digital needs, flexible payment arrangements, that a final quote follows after a few details, and a low-pressure yes/no question; the final line contains only this exact WhatsApp link, with no trailing punctuation: https://wa.me/${"WHATSAPP_NUMBER_PLACEHOLDER"}",
   "estimated_price": "<the same ballpark range in Naira, short, e.g. '₦25,000 - ₦45,000'>",
   "wa_message": "<a short 2-line WhatsApp message the client can use to continue the conversation: greet, reference their ${q.service_type} request, ask one clarifying question>"
 }
 
-Rules: realistic Nigerian market prices, plain text only, valid JSON output.`;
+Rules: realistic Nigerian market prices; plain text only; no HTML, markdown, or signature; warm, brief, human; do not invent facts; valid JSON output.`;
 }
 
 export async function handleQuote(request: Request, env: Env, url: URL): Promise<Response> {

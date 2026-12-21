@@ -50,12 +50,14 @@ function buildGeminiPrompt(leads: Lead[], env: Env): string {
     )
     .join("\n");
 
-  return `You are writing short, professional B2B cold outreach emails for ${SENDER_COMPANY}, a Lagos, Nigeria company (${SENDER_SITE}) offering three services:
-- Commercial printing (business cards, flyers, banners, packaging)
-- Sharp copier repair, sales and maintenance contracts
-- Custom web design and digital services
+  return `You are writing short, professional B2B cold outreach emails for ${SENDER_COMPANY}, a Lagos, Nigeria company (${SENDER_SITE}). Turnjoy is one flexible partner for day-to-day office equipment, printing, and digital needs.
 
-For EACH lead below, write one tailored outreach email. Pick the single most relevant service for that company's category and location.
+Core service pillars:
+- Office equipment supply and Sharp copier sales, repair, and maintenance contracts
+- Commercial printing (business cards, flyers, banners, packaging, branding)
+- Custom web design, digital services, and school management / learning portals
+
+For EACH lead below, choose the single most relevant service angle for its business category and location. Briefly explain the real day-to-day headache that angle can ease: for schools, exam or handout delays from unreliable copiers, or admin stress through a custom school website or learning portal; for offices and hotels, copier downtime or print bottlenecks; for SMEs, professional branding, printing, or online presence. Do not list every service as a pitch.
 
 LEADS:
 ${leadList}
@@ -64,13 +66,14 @@ Return STRICT JSON ONLY — a single array, no markdown fences, no commentary. E
 {
   "id": "<exact id from the list>",
   "email_subject": "<short natural subject line, max 6 words, no ALL-CAPS, no spam words like FREE/URGENT>",
-  "email_body": "<3-4 short lines of plain text. Line 1: brief personalised opener referencing their company/category/location. Middle: one sentence pitching the most relevant Turnjoy service. Last line: a low-pressure yes/no question, e.g. 'Would a quick chat be worth it?' Then a final line with this exact WhatsApp link: https://wa.me/${env.WHATSAPP_NUMBER}>",
+  "email_body": "<3-4 short lines of plain text: open with a brief personalised reference to their company/category/location; explain how the single chosen service eases their day-to-day headache; naturally say Turnjoy is one partner for print, office equipment, and digital needs and offers flexible payment arrangements to fit their budget; end with a low-pressure yes/no question. The final line must contain only this exact WhatsApp link, with no trailing punctuation: https://wa.me/${env.WHATSAPP_NUMBER}",
   "wa_message": "<a short 2-line WhatsApp follow-up message the sender can paste manually: line 1 greets and names their company, line 2 offers one relevant service and asks if they are interested>"
 }
 
 Rules:
-- Plain text inside email_body only — no HTML, no markdown.
-- Do not invent facts about the company. Keep it warm, brief, and human.
+- Plain text inside email_body only — no HTML, no markdown, no signature.
+- Do not invent facts about the lead. Keep it warm, brief, human, and focused on their practical needs.
+- Do not mention internal product names.
 - Output must be valid JSON parseable by JSON.parse.`;
 }
 
