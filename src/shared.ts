@@ -63,12 +63,17 @@ export function authorizedRequest(request: Request, url: URL, env: Env): boolean
 /* ------------------------------------------------------------------ */
 
 export function supabaseHeaders(env: Env): Record<string, string> {
-  return {
+  const headers: Record<string, string> = {
     apikey: env.SUPABASE_SERVICE_KEY,
-    Authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
     "Content-Type": "application/json",
     Prefer: "return=representation",
   };
+
+  if (env.SUPABASE_SERVICE_KEY.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${env.SUPABASE_SERVICE_KEY}`;
+  }
+
+  return headers;
 }
 
 export async function supabaseGet<T>(

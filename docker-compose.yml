@@ -1,0 +1,9 @@
+services:
+  worker:
+    build: .
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./src:/app/src
+      - ./.dev.vars:/app/.dev.vars:ro
+    restart: unless-stopped

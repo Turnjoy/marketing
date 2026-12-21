@@ -1,0 +1,9 @@
+TRIGGER_SECRET=replace-with-a-random-trigger-secret
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_KEY=replace-with-your-supabase-service-key
+GEMINI_API_KEY=replace-with-your-gemini-api-key
+BREVO_API_KEY=replace-with-your-brevo-api-key
+SENDER_EMAIL=sender@example.com
+SENDER_NAME=Your Sender Name
+WHATSAPP_NUMBER=2340000000000
+PUBLIC_BASE_URL=https://your-worker.example.com
