@@ -8,6 +8,7 @@ create table if not exists public.leads (
   location      text,          -- e.g. VI, Lekki, Ajah, Ikorodu
   email         text,
   phone         text,          -- optional, international format without +
+  source_url    text,          -- Google Search grounding citation for discovered leads
   status        text not null default 'new'
                 check (status in ('new', 'emailed', 'failed', 'replied')),
   email_subject text,
@@ -17,6 +18,8 @@ create table if not exists public.leads (
   error_log     text,
   created_at    timestamptz not null default now()
 );
+
+alter table public.leads add column if not exists source_url text;
 
 create index if not exists leads_status_idx on public.leads (status);
 

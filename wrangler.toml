@@ -3,11 +3,11 @@ main = "src/index.ts"
 compatibility_date = "2024-12-01"
 
 # Cron triggers (all times UTC):
-#   0 8 * * 1-6   -> email outreach + quote follow-ups (08:00 UTC / 09:00 WAT, Mon-Sat)
+#   0 8 * * *     -> email outreach + quote follow-ups (08:00 UTC / 09:00 WAT, daily)
 #   0 9 * * 1     -> copier maintenance reminders (Mondays)
 #   0 10 * * 1,3,5 -> social media post (Mon/Wed/Fri)
 [triggers]
-crons = ["0 8 * * 1-6", "0 9 * * 1", "0 10 * * 1,3,5"]
+crons = ["0 8 * * *", "0 9 * * 1", "0 10 * * 1,3,5"]
 
 # Workers AI binding for free image generation (social module).
 [ai]

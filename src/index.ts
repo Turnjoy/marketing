@@ -36,13 +36,23 @@ import {
 } from "./social";
 import { runMaintenanceBatch } from "./maintenance";
 import { handleQuote, runFollowUpBatch } from "./followups";
+import { discoverLeadsIfQueueEmpty } from "./lead-discovery";
 
-const CRON_OUTREACH = "0 8 * * 1-6"; // 08:00 UTC / 09:00 WAT, Mon-Sat
+const CRON_OUTREACH = "0 8 * * *"; // 08:00 UTC / 09:00 WAT, daily
 const CRON_MAINTENANCE = "0 9 * * 1"; // Mondays 09:00 UTC
 const CRON_SOCIAL = "0 10 * * 1,3,5"; // Mon/Wed/Fri 10:00 UTC
 
 function logSummary(module: string, summary: unknown): void {
   console.log(`[${module}] ${JSON.stringify(summary)}`);
+}
+
+async function runDailyOutreach(env: Env): Promise<{
+  discovery: Awaited<ReturnType<typeof discoverLeadsIfQueueEmpty>>;
+  outreach: Awaited<ReturnType<typeof runOutreachBatch>>;
+}> {
+  const discovery = await discoverLeadsIfQueueEmpty(env);
+  const outreach = await runOutreachBatch(env);
+  return { discovery, outreach };
 }
 
 export default {
@@ -62,7 +72,7 @@ export default {
     };
 
     if (event.cron === CRON_OUTREACH) {
-      run("outreach", () => runOutreachBatch(env));
+      run("outreach", () => runDailyOutreach(env));
       run("followups", () => runFollowUpBatch(env));
     } else if (event.cron === CRON_MAINTENANCE) {
       run("maintenance", () => runMaintenanceBatch(env));
